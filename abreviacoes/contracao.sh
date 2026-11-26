@@ -9,12 +9,19 @@
 
 vogais='aeiouáàâãéèêẽíìîĩóòôõúùûũ'
 
-> "abreviaturas_contracao.txt"
-> "contracao_repetidas.txt"
+pwd
+
+abreviaturas_file="./abreviacoes/resultados/abreviaturas_contracao.txt"
+repeticoes_file="./abreviacoes/resultados/contracao_repetidas.txt"
+treino_file="./dados/treino.txt"
+
+> "$abreviaturas_file"
+> "$repeticoes_file"
+
 
 echo "Lendo palavras_treino.txt..."
 
-n_palavras=$(wc -l "../palavras_treino.txt" | awk '{print $1}')
+n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
 
 count=0
 
@@ -22,14 +29,13 @@ while read palavra; do
 	((count++))
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
 	abreviatura=$(echo "$palavra" | sed "s/[$vogais]//g")
-	n_repeticoes=$(grep "$abreviatura" "abreviaturas_contracao.txt" | wc -l)
+	n_repeticoes=$(grep "$abreviatura" "$abreviaturas_file" | wc -l)
 	if [ $n_repeticoes -eq 0 ]; then
-		echo "$palavra : $abreviatura" >> "abreviaturas_contracao.txt"
+		echo "$palavra : $abreviatura" >> "$abreviaturas_file"
 	else
-		echo "$palavra : $abreviatura" >> "contracao_repetidas.txt"
+		echo "$palavra : $abreviatura" >> "$repeticoes_file"
 	fi
-done < "../palavras_treino.txt"
+done < "$treino_file"
 
 printf "\n"
 
-echo "Feito!"
