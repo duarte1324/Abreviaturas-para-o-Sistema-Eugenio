@@ -9,8 +9,6 @@
 
 vogais='aeiouáàâãéèêẽíìîĩóòôõúùûũ'
 
-pwd
-
 abreviaturas_file="./abreviacoes/resultados/abreviaturas_contracao.txt"
 repeticoes_file="./abreviacoes/resultados/contracao_repetidas.txt"
 treino_file="./dados/treino.txt"
@@ -31,9 +29,9 @@ while read palavra; do
 	abreviatura=$(echo "$palavra" | sed "s/[$vogais]//g")
 	n_repeticoes=$(grep "$abreviatura" "$abreviaturas_file" | wc -l)
 	if [ $n_repeticoes -eq 0 ]; then
-		echo "$palavra : $abreviatura" >> "$abreviaturas_file"
+		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
 	else
-		echo "$palavra : $abreviatura" >> "$repeticoes_file"
+		echo "$abreviatura : $palavra" >> "$repeticoes_file"
 	fi
 done < "$treino_file"
 

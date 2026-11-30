@@ -23,3 +23,10 @@ sleep 1
 bash abreviacoes/contracao.sh
 
 echo "Contracao feita!"
+
+echo "Começando truncagem.sh"
+sleep 1
+
+bash abreviacoes/truncagem.sh
+
+echo "Truncagem feita!"
