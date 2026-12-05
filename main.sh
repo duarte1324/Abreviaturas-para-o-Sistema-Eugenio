@@ -30,3 +30,10 @@ sleep 1
 bash abreviacoes/truncagem.sh
 
 echo "Truncagem feita!"
+
+echo "Começando metodo3.sh"
+sleep 1
+
+bash abreviacoes/metodo3.sh
+
+echo "metodo3 feito"

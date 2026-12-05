@@ -27,7 +27,7 @@ while read palavra; do
 	((count++))
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
 	abreviatura=$(echo "$palavra" | sed "s/[$vogais]//g")
-	n_repeticoes=$(grep "$abreviatura" "$abreviaturas_file" | wc -l)
+	n_repeticoes=$(grep -F -c "$abreviatura" "$abreviaturas_file")
 	if [ $n_repeticoes -eq 0 ]; then
 		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
 	else

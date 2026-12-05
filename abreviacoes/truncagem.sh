@@ -26,7 +26,7 @@ while read palavra; do
 	else
 		comprimento=$((COMPRIMENTO_MINIMO + 1))
 		abreviacao="${palavra:0:comprimento}"
-		existe=$(grep "$abreviacao" "$abreviaturas_file" | wc -l)
+		existe=$(grep -F -c "$abreviacao" "$abreviaturas_file")
 
 		while [ $existe -ne 0 ]; do
 			((comprimento++))
@@ -35,7 +35,7 @@ while read palavra; do
 				break
 			fi
 			abreviacao="${palavra:0:comprimento}"
-			existe=$(grep "$abreviacao" "$abreviaturas_file" | wc -l)
+			existe=$(grep -F -c "$abreviacao" "$abreviaturas_file")
 		done
 		if [ $existe -eq 0 ]; then
 			echo "$abreviacao : $palavra" >> "$abreviaturas_file"
