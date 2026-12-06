@@ -37,3 +37,13 @@ sleep 1
 bash abreviacoes/metodo3.sh
 
 echo "metodo3 feito"
+
+contracao="./abreviacoes/resultados/abreviaturas_contracao.txt"
+truncagem="./abreviacoes/resultados/abreviaturas_truncagem.txt"
+metodo3="./abreviacoes/resultados/abreviaturas_metodo3.txt"
+
+gawk -f substituir.awk contracao dados/treino.txt > dados/contracao.txt
+
+gawk -f substituir.awk truncagem dados/treino.txt > dados/truncagem.txt
+
+gawk -f substituir.awk metodo3 dados/treino.txt > dados/metodo3.txt
