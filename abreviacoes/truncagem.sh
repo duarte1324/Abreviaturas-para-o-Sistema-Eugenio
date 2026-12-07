@@ -13,7 +13,9 @@ echo "Lendo palavras_treino.txt..."
 n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
 
 count=0
-n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
+n_palavras=$(awk 'END {print NR}' "$treino_file")
+
+declare -A usadas
 
 COMPRIMENTO_MINIMO=3
 
@@ -23,24 +25,30 @@ while read palavra; do
 	palavra_len=${#palavra}
 	if [ $palavra_len -le $COMPRIMENTO_MINIMO ]; then
 		echo "NONE : $palavra" >> "$perdidas_file"
-	else
-		comprimento=$((COMPRIMENTO_MINIMO + 1))
-		abreviacao="${palavra:0:comprimento}"
-		existe=$(grep -F -c "$abreviacao" "$abreviaturas_file")
-
-		while [ $existe -ne 0 ]; do
-			((comprimento++))
-			if [ $comprimento -gt $palavra_len ]; then
-				echo "$abreviacao : $palavra" >> "$perdidas_file"
-				break
-			fi
-			abreviacao="${palavra:0:comprimento}"
-			existe=$(grep -F -c "$abreviacao" "$abreviaturas_file")
-		done
-		if [ $existe -eq 0 ]; then
-			echo "$abreviacao : $palavra" >> "$abreviaturas_file"
-		fi
+		continue
 	fi
+	comprimento=$((COMPRIMENTO_MINIMO + 1))
+	econtrada=false
+	
+	while (( comprimento <= palavra_len )); do
+	
+		abreviacao="${palavra:0:comprimento}"
+		
+		if [[ -z "${usadas[$abreviacao]+x}" ]]; then	
+			usadas["$abreviacao"]=1
+			echo "$abreviacao : $palavra" >> "$abreviaturas_file"
+			
+			econtrada=true
+			break
+		fi
+		
+		((comprimento++))
+	done
+	
+	if [[ encontrada == false ]]; then
+		echo "NONE : $palavra" >> "$perdidas_file"
+	fi
+	
 done < "$treino_file"
 
 printf "\n"

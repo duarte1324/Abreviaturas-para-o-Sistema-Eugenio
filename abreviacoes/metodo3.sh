@@ -18,37 +18,46 @@ echo "Lendo palavras_treino.txt..."
 
 n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
 
+N_PREFIXO=3
+N_SUFIXO=1
+
+declare -A usadas
+
+n_palavras=$(awk 'END {print NR}' "$treino_file")
 count=0
-n_prefix=3
-n_sufix=1
 
 while read palavra; do
-	palavra_len=${#palavra}
+	
 	((count++))
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
-	if [ $palavra_len -lt 5 ]; then
+	
+	palavra_len=${#palavra}
+	
+	if (( palavra_len < N_PREFIXO + N_SUFIXO + 1 )); then
+		echo "$abreviatura : $palavra" >> "$repeticoes_file"
 		continue
 	fi
 	
-	n_repeticoes=0
-	n_limite=$((palavra_len - n_prefix))
-	sem_abreviatura="verdade"
-	while [ $n_sufix -lt $n_limite ]; do
-		abreviatura="${palavra:0:n_prefix}${palavra: -n_sufix}"
-		n_repeticoes=$(grep -F -c "$abreviatura" "$abreviaturas_file")
-		if [ $n_repeticoes -eq 0 ]; then
-			sem_abreviatura="falso"
+	sufixo=$N_SUFIXO
+	encontrada=false
+	
+	while (( sufixo < palavra_len - N_PREFIXO )); do
+		
+		abreviatura="${palavra:0:N_PREFIXO}${palavra: -sufixo}"
+		
+		if [[ -z "${usadas[$abreviatura]+x}" ]]; then
+			usadas["$abreviatura"]=1
+			echo "$abreviatura : $palavra" >> "$abreviaturas_file"
+			encontrada=true
 			break
-		else
-			((n_sufix++))
 		fi
+		
+		((sufixo++))
 	done
-	if [ $sem_abreviatura = "verdade" ]; then
-		echo "$abreviatura : $palavra" >> "$repeticoes_file"
-	else
-		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
-	fi
-	n_sufix=1
+	
+	if [[ "$encontrada" == false ]]; then
+ 		echo "$abreviatura : $palavra" >> "$repeticoes_file"
+ 	fi
 done < "$treino_file"
 
 printf "\n"

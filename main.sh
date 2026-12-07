@@ -42,8 +42,8 @@ contracao="./abreviacoes/resultados/abreviaturas_contracao.txt"
 truncagem="./abreviacoes/resultados/abreviaturas_truncagem.txt"
 metodo3="./abreviacoes/resultados/abreviaturas_metodo3.txt"
 
-gawk -f substituir.awk contracao dados/treino.txt > dados/contracao.txt
+gawk -f substituir.awk abreviacoes/resultados/abreviaturas_contracao.txt dados/teste.txt > dados/contracao.txt
 
-gawk -f substituir.awk truncagem dados/treino.txt > dados/truncagem.txt
+gawk -f substituir.awk abreviacoes/resultados/abreviaturas_truncagem.txt dados/teste.txt > dados/truncagem.txt
 
-gawk -f substituir.awk metodo3 dados/treino.txt > dados/metodo3.txt
+gawk -f substituir.awk abreviacoes/resultados/abreviaturas_metodo3.txt dados/teste.txt > dados/metodo3.txt

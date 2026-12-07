@@ -23,12 +23,19 @@ n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
 
 count=0
 
+declare -A abreviaturas
+
 while read palavra; do
 	((count++))
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
-	abreviatura=$(echo "$palavra" | sed "s/[$vogais]//g")
-	n_repeticoes=$(grep -F -c "$abreviatura" "$abreviaturas_file")
-	if [ $n_repeticoes -eq 0 ]; then
+	abreviatura="${palavra//[$vogais]/}"
+	
+	if [[ -z "$abreviatura" ]]; then
+		continue
+	fi
+	
+	if [[ -z "${abreviaturas[$abreviatura]}" ]]; then
+		abreviaturas[$abreviatura]=1
 		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
 	else
 		echo "$abreviatura : $palavra" >> "$repeticoes_file"
