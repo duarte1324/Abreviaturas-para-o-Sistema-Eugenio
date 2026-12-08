@@ -1,7 +1,4 @@
 # Abreviaturas-para-o-Sistema-Eugenio
-Trabalho de sistemas operativos
-
-# Abreviaturas-para-o-Sistema-Eugenio
 
 ## 1. Descrição
 
@@ -81,9 +78,9 @@ Para comparar as estratégias são utilizadas as seguintes métricas:
 
 A percentagem de poupança é calculada através da expressão:
 
-\[
+$$
 P = (1 - \frac{C_{final}}{C_{original}})\times 100
-\]
+$$
 
 ## 7. Autores
 
