@@ -1,11 +1,9 @@
 #!/bin/bash
 
-abreviaturas_file="./abreviacoes/resultados/abreviaturas_truncagem.txt"
-perdidas_file="./abreviacoes/resultados/truncagem_perdidas.txt"
-treino_file="./dados/treino.txt"
+abreviaturas_file="$2"
+treino_file="$1"
 
 > "$abreviaturas_file"
-> "$perdidas_file"
 
 
 echo "Lendo palavras_treino.txt..."
@@ -24,7 +22,6 @@ while read palavra; do
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
 	palavra_len=${#palavra}
 	if [ $palavra_len -le $COMPRIMENTO_MINIMO ]; then
-		echo "NONE : $palavra" >> "$perdidas_file"
 		continue
 	fi
 	comprimento=$((COMPRIMENTO_MINIMO + 1))
@@ -44,10 +41,6 @@ while read palavra; do
 		
 		((comprimento++))
 	done
-	
-	if [[ encontrada == false ]]; then
-		echo "NONE : $palavra" >> "$perdidas_file"
-	fi
 	
 done < "$treino_file"
 

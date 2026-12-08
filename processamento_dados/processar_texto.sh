@@ -16,23 +16,23 @@ tratar_palavra() {
     return 0
 }
 
-treino_file="./dados/treino.txt"
+treino_file="$1"
 
 > "temp.txt"
 
 
 n_total=$(wc -w "$treino_file" | awk '{print $1}')
 
-count=1
+count=0
 while read linha; do
     printf "\rPalavras processadas: %d/%d" "$count" "$n_total"
     for palavra in $linha; do
+    	((count++))
         palavra_limpa=$(tratar_palavra "$palavra")
 
         if [ $? -eq 0 ]; then
             echo "$palavra_limpa" >> "temp.txt"
         fi
-        ((count++))
     done
 done < "$treino_file"
 printf "\n"

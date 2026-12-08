@@ -9,12 +9,10 @@
 
 vogais='aeiouáàâãéèêẽíìîĩóòôõúùûũ'
 
-abreviaturas_file="./abreviacoes/resultados/abreviaturas_contracao.txt"
-repeticoes_file="./abreviacoes/resultados/contracao_repetidas.txt"
-treino_file="./dados/treino.txt"
+abreviaturas_file="$2"
+treino_file="$1"
 
 > "$abreviaturas_file"
-> "$repeticoes_file"
 
 
 echo "Lendo palavras_treino.txt..."
@@ -37,8 +35,6 @@ while read palavra; do
 	if [[ -z "${abreviaturas[$abreviatura]}" ]]; then
 		abreviaturas[$abreviatura]=1
 		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
-	else
-		echo "$abreviatura : $palavra" >> "$repeticoes_file"
 	fi
 done < "$treino_file"
 

@@ -6,12 +6,10 @@
 #O sufixo minimo é 1
 #Por tanto, uma palavra só pode ser abreviada se tiver > 4 caracteres
 
-abreviaturas_file="./abreviacoes/resultados/abreviaturas_metodo3.txt"
-repeticoes_file="./abreviacoes/resultados/metodo3_repetidas.txt"
-treino_file="./dados/treino.txt"
+abreviaturas_file="$2"
+treino_file="$1"
 
 > "$abreviaturas_file"
-> "$repeticoes_file"
 
 
 echo "Lendo palavras_treino.txt..."
@@ -34,7 +32,6 @@ while read palavra; do
 	palavra_len=${#palavra}
 	
 	if (( palavra_len < N_PREFIXO + N_SUFIXO + 1 )); then
-		echo "$abreviatura : $palavra" >> "$repeticoes_file"
 		continue
 	fi
 	
@@ -54,10 +51,6 @@ while read palavra; do
 		
 		((sufixo++))
 	done
-	
-	if [[ "$encontrada" == false ]]; then
- 		echo "$abreviatura : $palavra" >> "$repeticoes_file"
- 	fi
 done < "$treino_file"
 
 printf "\n"
