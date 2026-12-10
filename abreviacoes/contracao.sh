@@ -1,11 +1,13 @@
 #!/bin/bash
-
-#Leio o ficheiro palavras_treino.txt linha por linha
-#Para cada palavra faço as seguintes operações:
-#	Removo as vogais
-#	Verifico se aquela abreviatura já existe
-#	Se não existe, guardo em abreviaturas_contracao.txt da seguinte forma
-#		abreviatura : brvtr
+#
+# Nome: contracao.sh
+# Descrição:
+#   Script responsável pela criação
+#   de abreviaturas usando o metodo
+#   da contracao
+#
+# Autor: Duarte Carvalho
+#
 
 vogais='aeiouáàâãéèêẽíìîĩóòôõúùûũ'
 
@@ -23,8 +25,8 @@ count=0
 
 declare -A abreviaturas
 
-while read palavra; do
-	((count++))
+while IFS= read -r palavra|| [[ -n "$palavra" ]]; do
+	((count += 1))
 	printf "\rPalavras analisadas: %d/%d" "$count" "$n_palavras"
 	abreviatura="${palavra//[$vogais]/}"
 	
@@ -32,7 +34,7 @@ while read palavra; do
 		continue
 	fi
 	
-	if [[ -z "${abreviaturas[$abreviatura]}" ]]; then
+	if [[ ! -v "abreviaturas[$abreviatura]" ]]; then
 		abreviaturas[$abreviatura]=1
 		echo "$abreviatura : $palavra" >> "$abreviaturas_file"
 	fi
