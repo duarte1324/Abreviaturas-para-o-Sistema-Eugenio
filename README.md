@@ -25,25 +25,30 @@ O projeto permite:
 
 ```text
 Abreviaturas-para-o-Sistema-Eugenio
+│
 ├── abreviacoes
-│   ├── contracao.sh
-│   ├── metodo3.sh
-│   └── truncagem.sh
+│ ├── contracao.sh
+│ ├── metodo3.sh
+│ └── truncagem.sh
+│
 ├── dados
-│   └── palavras.txt
+│ └── palavras.txt
+│
 ├── main.sh
+│
 ├── processamento_dados
-│   ├── processar_texto.sh
-│   ├── separar_dados.awk
-│   └── substituir.awk
+│ ├── estudar.awk│ ├── processar_texto.sh
+│ └── separar_dados.awk
+│
 ├── README.md
-└── resultados
+│
+└── resultados/
 ```
 
 ## 4. Tecnologias principais utilizadas
 
 - **Bash:** automatização e execução dos processos.
-- **AWK:** processamento e manipulação de texto.
+- **AWK/GAWK:** processamento e manipulação de texto.
 - **Git:** controlo de versões do projeto.
 
 ## 5. Execução
@@ -65,7 +70,7 @@ chmod +x main.sh
 
 ### Aplicação das abreviaturas
 
-Os conjuntos de abreviaturas são aplicados ao corpus através do script substituir.awk na diretoria processamento_dados, produzindo os respetivos textos transformados e estatísticas.
+Os conjuntos de abreviaturas são aplicados ao corpus através do script estudar.awk na diretoria processamento_dados, produzindo os respetivos textos transformados e estatísticas.
 
 ## 6. Avaliação dos resultados
 
