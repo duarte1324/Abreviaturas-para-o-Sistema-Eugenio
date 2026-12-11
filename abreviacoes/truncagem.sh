@@ -17,8 +17,6 @@ treino_file="$1"
 
 echo "Lendo palavras_treino.txt..."
 
-n_palavras=$(wc -l "$treino_file" | awk '{print $1}')
-
 count=0
 n_palavras=$(awk 'END {print NR}' "$treino_file")
 
